@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ApexMatch</title>
+    <link rel="stylesheet" href="../design/home.css">
+    <style>
+        .error-message {
+            color: #f30017;
+            background: rgba(230, 57, 70, 0.1);
+            border: 1px solid #f30017;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navibar">
+        <a href="./Login.html">
+            <img src="../img/Logofinal.png" alt="Logo" class="logo">
+        </a>
+    </nav>
+</header>
+
+<main>
+    <section class="login-container">
+        <h1>Login</h1>
+        <p class="login-subtitle">Melde dich an um ApexMatch zu nutzen</p>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label for="username">Benutzername</label>
+                <input type="text" id="username" name="username" placeholder="Dein Benutzername" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Passwort</label>
+                <input type="password" id="password" name="password" placeholder="Dein Passwort" required>
+            </div>
+
+            <button type="submit" class="login-btn">Anmelden</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>Apex Match 2026</p>
+</footer>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const errorMsg = document.getElementById('errorMessage');
+
+        if (username === 'CodersBay' && password === 'cbpw123') {
+            window.location.href = '../Index.html';
+        } else {
+            errorMsg.textContent = 'Benutzername oder Passwort ist falsch!';
+            errorMsg.style.display = 'block';
+            document.getElementById('password').value = '';
+        }
+    });
+</script>
+</body>
+</html>
